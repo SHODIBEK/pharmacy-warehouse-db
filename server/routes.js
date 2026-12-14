@@ -16,7 +16,11 @@ const int = (v, name) => {
 
 // ---------- Авторизация ----------
 
-r.get('/health', (req, res) => res.json({ ok: true, mode: 'mysql' }));
+// Если MySQL недоступна — клиент сам переключится в демо-режим
+r.get('/health', async (req, res) => {
+  try { await pool.query('SELECT 1'); res.json({ ok: true, mode: 'mysql' }); }
+  catch (e) { res.json({ ok: false, mode: 'demo', error: e.code || e.message }); }
+});
 
 r.post('/auth/login', h(async req => {
   const { login, password } = req.body || {};

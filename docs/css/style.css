@@ -311,7 +311,8 @@ tr.total td { background: var(--surface-2); font-weight: 600; border-top: 1px so
 .b-gray { background: #EEF2F1; color: var(--muted); }
 
 /* ---------- Вкладки ---------- */
-.tabs { display: flex; gap: 4px; background: #E7EEEB; padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; margin-bottom: 16px; overflow-x: auto; }
+.tabs { display: flex; gap: 4px; background: #E7EEEB; padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
 .tabs button { display: inline-flex; align-items: center; gap: 7px; border: none; background: none; padding: 7px 14px; min-height: 36px; border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--muted); white-space: nowrap; transition: background .15s, color .15s; }
 .tabs button:hover { color: var(--text); }
 .tabs button.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(16, 40, 36, .1); }
@@ -378,6 +379,10 @@ td.empty-cell { padding: 0; }
 .x { width: 36px; height: 36px; border: none; background: none; cursor: pointer; color: var(--muted); border-radius: 10px; display: grid; place-items: center; }
 .x:hover { background: var(--surface-2); color: var(--text); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.form-grid.wide { grid-template-columns: 2fr 1fr; }
+/* элементы сетки и поля могут сжиматься (иначе поля дат распирают форму на телефоне) */
+.form-grid > *, .line > *, .field > input, .field > select { min-width: 0; }
+.field > input, .field > select { width: 100%; }
 .summary-box { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 16px; }
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
@@ -416,11 +421,16 @@ td.empty-cell { padding: 0; }
   .topbar h1 { font-size: 22px; }
   .search input { width: 100%; }
   .search { flex: 1; min-width: 200px; }
-  .form-grid { grid-template-columns: 1fr; }
+  .form-grid, .form-grid.wide { grid-template-columns: 1fr; }
   .line.rec, .line.ship { grid-template-columns: 1fr 1fr; }
   .line.rec .field:first-child, .line.ship .field:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
+  .login-side { padding: 22px 20px 26px; gap: 18px; }
+  .login-side h1 { font-size: 24px; margin: 12px 0 8px; }
+  .login-side p { font-size: 13px; line-height: 1.55; }
+  .login-foot { display: none; }
+  .login-main { padding: 28px 20px 36px; place-items: start center; }
   .g4, .stats { grid-template-columns: minmax(0, 1fr); }
   .modal { padding: 0; align-items: end; }
   .modal-box { border-radius: 18px 18px 0 0; max-height: 92dvh; }

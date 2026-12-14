@@ -164,7 +164,8 @@
         } catch (ex) { showErr(ex.message); }
       });
     };
-    f.login.focus();
+    // на телефоне не ставим фокус сразу: иначе выскакивает клавиатура и страница прокручивается
+    if (matchMedia('(min-width: 861px)').matches) f.login.focus();
   }
 
   function logout() {
@@ -467,7 +468,7 @@
     let meds = [];
     const box = openModal('Новый приход', `
       <form id="f">
-        <div class="form-grid" style="grid-template-columns:2fr 1fr">
+        <div class="form-grid wide">
           <div class="field"><label>Поставщик</label><select name="supplier_id">${options(m.suppliers, 'supplier_id', x => x.name)}</select></div>
           <div class="field"><label>Номер накладной ${req}</label><input name="invoice_no" required placeholder="ФД-25/1234"></div>
         </div>

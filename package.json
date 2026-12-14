@@ -1,0 +1,18 @@
+{
+  "name": "pharmacy-warehouse-db",
+  "version": "1.0.0",
+  "description": "Система управления аптечным складом: MySQL + Node.js/Express + веб-интерфейс",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed:gen": "node tools/gen-seed.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.6"
+  }
+}

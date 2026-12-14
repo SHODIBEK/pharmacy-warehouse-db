@@ -1,0 +1,173 @@
+-- Тестовые данные для базы pharmacy_warehouse
+-- Сгенерировано скриптом tools/gen-seed.js — не редактируйте вручную.
+-- Даты считаются от текущей даты, поэтому данные всегда «свежие».
+USE pharmacy_warehouse;
+SET NAMES utf8mb4;
+
+INSERT INTO categories (category_id, name, description) VALUES
+  (1, 'Анальгетики и жаропонижающие', 'Обезболивающие и снижающие температуру средства'),
+  (2, 'Антибиотики', 'Антибактериальные препараты системного действия'),
+  (3, 'Противодиабетические', 'Средства для лечения сахарного диабета'),
+  (4, 'Антигистаминные', 'Противоаллергические средства'),
+  (5, 'Желудочно-кишечные', 'Средства для лечения заболеваний ЖКТ'),
+  (6, 'Сердечно-сосудистые', 'Гипотензивные и антиангинальные средства'),
+  (7, 'Вакцины', 'Иммунобиологические препараты'),
+  (8, 'Опиоидные анальгетики', 'Препараты предметно-количественного учёта');
+INSERT INTO manufacturers (manufacturer_id, name, country) VALUES
+  (1, 'Remedy Group', 'Узбекистан'),
+  (2, 'Nika Pharm', 'Узбекистан'),
+  (3, 'KRKA', 'Словения'),
+  (4, 'Gedeon Richter', 'Венгрия'),
+  (5, 'Sanofi', 'Франция'),
+  (6, 'Bayer', 'Германия'),
+  (7, 'Novo Nordisk', 'Дания');
+INSERT INTO storage_zones (zone_id, code, zone_type, temp_min, temp_max) VALUES
+  (1, 'A-01', 'общая', 15, 25),
+  (2, 'A-02', 'общая', 15, 25),
+  (3, 'P-01', 'прохладная', 8, 15),
+  (4, 'X-01', 'холодильная', 2, 8),
+  (5, 'S-01', 'сейфовая', 15, 25),
+  (6, 'K-01', 'карантин', 2, 25);
+INSERT INTO medicines (medicine_id, trade_name, inn_name, dosage_form, dosage, pack_size, is_prescription, required_zone_type, category_id, manufacturer_id) VALUES
+  (1, 'Парацетамол', 'парацетамол', 'таблетки', '500 мг', 20, 0, 'общая', 1, 1),
+  (2, 'Ибупрофен', 'ибупрофен', 'таблетки', '200 мг', 24, 0, 'общая', 1, 2),
+  (3, 'Аспирин', 'ацетилсалициловая кислота', 'таблетки', '500 мг', 20, 0, 'общая', 1, 6),
+  (4, 'Амоксициллин', 'амоксициллин', 'капсулы', '500 мг', 16, 1, 'общая', 2, 3),
+  (5, 'Цефтриаксон', 'цефтриаксон', 'порошок для инъекций', '1 г', 1, 1, 'общая', 2, 1),
+  (6, 'Азитромицин', 'азитромицин', 'таблетки', '500 мг', 3, 1, 'общая', 2, 4),
+  (7, 'Метформин', 'метформин', 'таблетки', '850 мг', 60, 1, 'общая', 3, 3),
+  (8, 'Инсулин человеческий', 'инсулин растворимый', 'раствор для инъекций', '100 МЕ/мл', 5, 1, 'холодильная', 3, 7),
+  (9, 'Лоратадин', 'лоратадин', 'таблетки', '10 мг', 10, 0, 'общая', 4, 2),
+  (10, 'Омепразол', 'омепразол', 'капсулы', '20 мг', 30, 0, 'общая', 5, 3),
+  (11, 'Но-шпа', 'дротаверин', 'таблетки', '40 мг', 24, 0, 'общая', 5, 5),
+  (12, 'Эналаприл', 'эналаприл', 'таблетки', '10 мг', 20, 1, 'общая', 6, 3),
+  (13, 'Нитроглицерин', 'нитроглицерин', 'таблетки подъязычные', '0,5 мг', 40, 1, 'прохладная', 6, 2),
+  (14, 'Вакцина гриппозная', 'вакцина для профилактики гриппа', 'суспензия для инъекций', '0,5 мл', 1, 1, 'холодильная', 7, 5),
+  (15, 'Трамадол', 'трамадол', 'капсулы', '50 мг', 20, 1, 'сейфовая', 8, 4),
+  (16, 'Глицериновые свечи', 'глицерол', 'суппозитории', '2,11 г', 10, 0, 'прохладная', 5, 1);
+INSERT INTO suppliers (supplier_id, name, inn, license_no, phone, address) VALUES
+  (1, 'ООО «Фарм Дистрибуция»', '301245678', 'ФД-0123', '+998 71 200-11-22', 'г. Ташкент, Яккасарайский р-н, ул. Бабура, 45'),
+  (2, 'ООО «Медлайн Трейд»', '302987654', 'ФД-0456', '+998 71 233-44-55', 'г. Ташкент, Мирзо-Улугбекский р-н, ул. Буюк Ипак Йули, 112'),
+  (3, 'АО «Узмедимпекс»', '200123987', 'ФД-0007', '+998 71 255-66-77', 'г. Ташкент, Шайхантахурский р-н, ул. Навои, 20'),
+  (4, 'ООО «Шифо Импорт»', '305554433', 'ФД-0789', '+998 66 233-12-12', 'г. Самарканд, ул. Регистан, 8');
+INSERT INTO pharmacies (pharmacy_id, name, address, phone, license_no) VALUES
+  (1, 'Аптека «Дори-Дармон №12»', 'г. Ташкент, Чиланзарский р-н, кв. 9, д. 14', '+998 71 276-10-10', 'А-1201'),
+  (2, 'Аптека «Саломатлик»', 'г. Ташкент, Юнусабадский р-н, кв. 4, д. 7', '+998 71 224-20-20', 'А-1388'),
+  (3, 'Аптека «Шифо Плюс»', 'г. Ташкент, Сергелийский р-н, ул. Янги Сергели, 3', '+998 71 293-30-30', 'А-1502'),
+  (4, 'Аптека «Фармацевт»', 'г. Ташкент, Мирабадский р-н, ул. Тараса Шевченко, 18', '+998 71 256-40-40', 'А-1644'),
+  (5, 'Аптека «Здоровье»', 'г. Ташкент, Алмазарский р-н, ул. Фараби, 25', '+998 71 246-50-50', 'А-1710');
+-- Пароли: admin/admin123, pharmacist/pharm123, storekeeper/store123
+INSERT INTO employees (employee_id, full_name, position, login, password_hash, role) VALUES
+  (1, 'Каримов Алишер Бахтиёрович', 'Заведующий складом', 'admin', '$2b$10$KM5FokMTV64F/tm9CGEyAu6yiLvGjvH/R42lSjFY7lhPI.Iuk3uJm', 'admin'),
+  (2, 'Юсупова Нилуфар Рустамовна', 'Провизор', 'pharmacist', '$2b$10$O/1fmHDkN/wPsBxjxmGQe.lo8gX8G1INR9GTITJl5yJw466iaHgEO', 'pharmacist'),
+  (3, 'Ахмедов Жасур Тимурович', 'Кладовщик', 'storekeeper', '$2b$10$0yEjGeaK2CNUuA2tRKvhGu7hBaG6MIZCkV.GOk0nxFzf2/N6ygvUi', 'storekeeper');
+INSERT INTO batches (batch_id, medicine_id, series_no, manufacture_date, expiry_date, purchase_price, quantity, zone_id, status) VALUES
+  (1, 1, 'PR2405', DATE_ADD(CURDATE(), INTERVAL -420 DAY), DATE_ADD(CURDATE(), INTERVAL 310 DAY), 6500.00, 120, 1, 'годна'),
+  (2, 1, 'PR2511', DATE_ADD(CURDATE(), INTERVAL -60 DAY), DATE_ADD(CURDATE(), INTERVAL 670 DAY), 6800.00, 500, 1, 'годна'),
+  (3, 2, 'IB2402', DATE_ADD(CURDATE(), INTERVAL -400 DAY), DATE_ADD(CURDATE(), INTERVAL 18 DAY), 9200.00, 90, 1, 'годна'),
+  (4, 2, 'IB2509', DATE_ADD(CURDATE(), INTERVAL -90 DAY), DATE_ADD(CURDATE(), INTERVAL 640 DAY), 9500.00, 310, 1, 'годна'),
+  (5, 3, 'AS2312', DATE_ADD(CURDATE(), INTERVAL -700 DAY), DATE_ADD(CURDATE(), INTERVAL -6 DAY), 12000.00, 95, 2, 'годна'),
+  (6, 3, 'AS2506', DATE_ADD(CURDATE(), INTERVAL -150 DAY), DATE_ADD(CURDATE(), INTERVAL 580 DAY), 12500.00, 150, 2, 'годна'),
+  (7, 4, 'AM2408', DATE_ADD(CURDATE(), INTERVAL -300 DAY), DATE_ADD(CURDATE(), INTERVAL 25 DAY), 18500.00, 90, 1, 'годна'),
+  (8, 4, 'AM2510', DATE_ADD(CURDATE(), INTERVAL -70 DAY), DATE_ADD(CURDATE(), INTERVAL 650 DAY), 19000.00, 270, 1, 'годна'),
+  (9, 5, 'CF2503', DATE_ADD(CURDATE(), INTERVAL -200 DAY), DATE_ADD(CURDATE(), INTERVAL 520 DAY), 7400.00, 260, 1, 'годна'),
+  (10, 6, 'AZ2507', DATE_ADD(CURDATE(), INTERVAL -120 DAY), DATE_ADD(CURDATE(), INTERVAL 610 DAY), 31000.00, 120, 2, 'годна'),
+  (11, 7, 'MF2502', DATE_ADD(CURDATE(), INTERVAL -230 DAY), DATE_ADD(CURDATE(), INTERVAL 490 DAY), 21000.00, 160, 2, 'годна'),
+  (12, 8, 'IN2509', DATE_ADD(CURDATE(), INTERVAL -80 DAY), DATE_ADD(CURDATE(), INTERVAL 280 DAY), 145000.00, 45, 4, 'годна'),
+  (13, 8, 'IN2511', DATE_ADD(CURDATE(), INTERVAL -20 DAY), DATE_ADD(CURDATE(), INTERVAL 340 DAY), 148000.00, 60, 6, 'карантин'),
+  (14, 9, 'LR2504', DATE_ADD(CURDATE(), INTERVAL -190 DAY), DATE_ADD(CURDATE(), INTERVAL 540 DAY), 8700.00, 184, 1, 'годна'),
+  (15, 10, 'OM2401', DATE_ADD(CURDATE(), INTERVAL -500 DAY), DATE_ADD(CURDATE(), INTERVAL 9 DAY), 15500.00, 80, 2, 'годна'),
+  (16, 10, 'OM2508', DATE_ADD(CURDATE(), INTERVAL -100 DAY), DATE_ADD(CURDATE(), INTERVAL 620 DAY), 16000.00, 250, 2, 'годна'),
+  (17, 11, 'NS2506', DATE_ADD(CURDATE(), INTERVAL -140 DAY), DATE_ADD(CURDATE(), INTERVAL 590 DAY), 26000.00, 146, 1, 'годна'),
+  (18, 12, 'EN2505', DATE_ADD(CURDATE(), INTERVAL -160 DAY), DATE_ADD(CURDATE(), INTERVAL 560 DAY), 14200.00, 160, 2, 'годна'),
+  (19, 13, 'NG2507', DATE_ADD(CURDATE(), INTERVAL -110 DAY), DATE_ADD(CURDATE(), INTERVAL 260 DAY), 11000.00, 150, 3, 'годна'),
+  (20, 14, 'VG2509', DATE_ADD(CURDATE(), INTERVAL -75 DAY), DATE_ADD(CURDATE(), INTERVAL 150 DAY), 98000.00, 70, 4, 'годна'),
+  (21, 15, 'TR2504', DATE_ADD(CURDATE(), INTERVAL -180 DAY), DATE_ADD(CURDATE(), INTERVAL 500 DAY), 42000.00, 50, 5, 'годна'),
+  (22, 16, 'GS2508', DATE_ADD(CURDATE(), INTERVAL -95 DAY), DATE_ADD(CURDATE(), INTERVAL 400 DAY), 9800.00, 120, 3, 'годна'),
+  (23, 9, 'LR2512', DATE_ADD(CURDATE(), INTERVAL -10 DAY), DATE_ADD(CURDATE(), INTERVAL 720 DAY), 8900.00, 200, 6, 'карантин'),
+  (24, 12, 'EN2403', DATE_ADD(CURDATE(), INTERVAL -380 DAY), DATE_ADD(CURDATE(), INTERVAL 170 DAY), 13900.00, 0, 2, 'заблокирована');
+INSERT INTO receipts (receipt_id, invoice_no, receipt_date, supplier_id, employee_id) VALUES
+  (1, 'ФД-24/1187', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -400 DAY), '09:30:00'), 1, 3),
+  (2, 'МТ-24/0932', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -380 DAY), '09:30:00'), 2, 3),
+  (3, 'УМИ-24/2210', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -290 DAY), '09:30:00'), 3, 3),
+  (4, 'ФД-25/0310', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -195 DAY), '09:30:00'), 1, 3),
+  (5, 'ШИ-25/0144', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -140 DAY), '09:30:00'), 4, 3),
+  (6, 'МТ-25/0701', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -100 DAY), '09:30:00'), 2, 3),
+  (7, 'УМИ-25/3302', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -75 DAY), '09:30:00'), 3, 3),
+  (8, 'ФД-25/1120', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -55 DAY), '09:30:00'), 1, 3),
+  (9, 'ШИ-25/0390', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -18 DAY), '09:30:00'), 4, 3),
+  (10, 'МТ-25/1205', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -8 DAY), '09:30:00'), 2, 3);
+INSERT INTO receipt_items (item_id, receipt_id, batch_id, quantity, price) VALUES
+  (1, 1, 1, 300, 6500.00),
+  (2, 1, 3, 240, 9200.00),
+  (3, 1, 5, 120, 12000.00),
+  (4, 1, 15, 150, 15500.00),
+  (5, 2, 24, 100, 13900.00),
+  (6, 3, 7, 200, 18500.00),
+  (7, 4, 9, 400, 7400.00),
+  (8, 4, 11, 250, 21000.00),
+  (9, 4, 14, 300, 8700.00),
+  (10, 4, 18, 200, 14200.00),
+  (11, 4, 21, 60, 42000.00),
+  (12, 5, 6, 220, 12500.00),
+  (13, 5, 10, 150, 31000.00),
+  (14, 5, 17, 260, 26000.00),
+  (15, 6, 4, 350, 9500.00),
+  (16, 6, 16, 300, 16000.00),
+  (17, 6, 19, 180, 11000.00),
+  (18, 6, 22, 160, 9800.00),
+  (19, 7, 8, 300, 19000.00),
+  (20, 7, 12, 80, 145000.00),
+  (21, 7, 20, 120, 98000.00),
+  (22, 8, 2, 500, 6800.00),
+  (23, 9, 13, 60, 148000.00),
+  (24, 10, 23, 200, 8900.00);
+INSERT INTO shipments (shipment_id, pharmacy_id, shipment_date, status, employee_id) VALUES
+  (1, 1, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -120 DAY), '14:30:00'), 'отгружена', 3),
+  (2, 2, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -95 DAY), '14:30:00'), 'отгружена', 3),
+  (3, 3, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -70 DAY), '14:30:00'), 'отгружена', 3),
+  (4, 4, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -50 DAY), '14:30:00'), 'отгружена', 3),
+  (5, 5, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -35 DAY), '14:30:00'), 'отгружена', 3),
+  (6, 1, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -21 DAY), '14:30:00'), 'отгружена', 3),
+  (7, 2, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -12 DAY), '14:30:00'), 'отгружена', 3),
+  (8, 3, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '14:30:00'), 'отгружена', 3),
+  (9, 4, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -2 DAY), '14:30:00'), 'отгружена', 3);
+INSERT INTO shipment_items (item_id, shipment_id, batch_id, quantity, price) VALUES
+  (1, 1, 1, 60, 7475.00),
+  (2, 1, 3, 40, 10580.00),
+  (3, 1, 15, 30, 17825.00),
+  (4, 2, 1, 50, 7475.00),
+  (5, 2, 9, 80, 8510.00),
+  (6, 2, 14, 60, 10005.00),
+  (7, 3, 7, 60, 21275.00),
+  (8, 3, 11, 50, 24150.00),
+  (9, 3, 17, 70, 29900.00),
+  (10, 4, 3, 50, 10580.00),
+  (11, 4, 6, 40, 14375.00),
+  (12, 4, 12, 20, 166750.00),
+  (13, 4, 21, 10, 48300.00),
+  (14, 5, 1, 40, 7475.00),
+  (15, 5, 10, 30, 35650.00),
+  (16, 5, 18, 40, 16330.00),
+  (17, 5, 19, 30, 12650.00),
+  (18, 6, 7, 50, 21275.00),
+  (19, 6, 14, 50, 10005.00),
+  (20, 6, 20, 30, 112700.00),
+  (21, 6, 22, 40, 11270.00),
+  (22, 7, 3, 60, 10580.00),
+  (23, 7, 15, 40, 17825.00),
+  (24, 7, 16, 50, 18400.00),
+  (25, 7, 12, 15, 166750.00),
+  (26, 8, 1, 30, 7475.00),
+  (27, 8, 4, 40, 10925.00),
+  (28, 8, 9, 60, 8510.00),
+  (29, 8, 17, 40, 29900.00),
+  (30, 9, 8, 30, 21850.00),
+  (31, 9, 11, 40, 24150.00),
+  (32, 9, 6, 30, 14375.00),
+  (33, 9, 20, 20, 112700.00);
+INSERT INTO write_offs (write_off_id, batch_id, quantity, reason, write_off_date, employee_id) VALUES
+  (1, 5, 25, 'истёк срок', DATE_ADD(CURDATE(), INTERVAL -5 DAY), 2),
+  (2, 17, 4, 'бой', DATE_ADD(CURDATE(), INTERVAL -40 DAY), 3),
+  (3, 24, 100, 'изъятие', DATE_ADD(CURDATE(), INTERVAL -30 DAY), 2),
+  (4, 14, 6, 'брак', DATE_ADD(CURDATE(), INTERVAL -60 DAY), 2);
